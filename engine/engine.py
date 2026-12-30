@@ -4,7 +4,7 @@ Each site script builds a Site with its own theme, language, labels and nav,
 then calls site.page(...) per page and site.finish(). Internal links in page
 bodies are written as "@/<path>/" and resolved per page depth.
 """
-import html, json, os, shutil
+import html, json, os, re, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -93,6 +93,8 @@ class Site:
         return '<div class="rows">' + ''.join(out) + '</div>'
 
     def lead_form(self, fields_html):
+        # keep what visitors type out of Yandex session recordings
+        fields_html = re.sub(r'<(input|textarea)(?![^>]*class=)', r'<\1 class="ym-disable-keys ym-hide-content"', fields_html)
         return (f'<form data-lead action="/api/lead" method="post">{fields_html}'
                 '<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>'
                 f'<p class="sub">{self.U["agree"]} {self.a(self.privacy, self.U["policy"])}.</p><button class="btn" type="submit">{self.L["submit"]}</button>'
