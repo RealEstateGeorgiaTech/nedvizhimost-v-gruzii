@@ -41,7 +41,7 @@ def fmt(n, sep=' '):
 
 class Site:
     def __init__(self, *, domain, lang, out, theme_css, fonts_href, logo, nav, labels,
-                 footer_cols, footer_blurb, name, dir='ltr', updated='', date_iso='2026-12-30', sources=None):
+                 footer_cols, footer_blurb, name, dir='ltr', updated='', date_iso='2026-12-30', sources=None, articles=()):
         self.domain, self.lang, self.dir, self.out, self.name = domain, lang, dir, out, name
         self.U = UI[lang]
         paths = [t for _, items in footer_cols for t, _ in items]
@@ -50,6 +50,7 @@ class Site:
         self.theme_css, self.fonts_href, self.logo, self.nav = theme_css, fonts_href, logo, nav
         self.L, self.footer_cols, self.footer_blurb = labels, footer_cols, footer_blurb
         self.updated, self.date_iso, self.SRC = updated, date_iso, sources or {}
+        self.articles = set(articles)  # only these pages end with the sources list
         if os.path.isdir(out):
             shutil.rmtree(out)
         os.makedirs(os.path.join(out, 'assets'))
@@ -198,7 +199,7 @@ dataLayer.push({{page_type:'{section}',language:'{self.lang}'}});
 <main id="main">
 {head_band}
 {body}
-{self.sources(srcs) if srcs else ''}
+{self.sources(srcs) if srcs and path in self.articles else ''}
 </main>
 <footer class="band"><div class="wrap"><div class="cols">
 <div><p>{self.footer_blurb}</p><p>{self.L["disclaimer"]}</p>{self.cookie_link()}</div>
