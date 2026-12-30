@@ -1,5 +1,5 @@
 // Static site + lead form for Railway. No dependencies.
-// Env: LEAD_WEBHOOK_URL, or TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID. Without one of them the form reports an error.
+// Env: CF_ACCOUNT_ID + CF_EMAIL_TOKEN + LEAD_TO (email), or LEAD_WEBHOOK_URL, or TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID. Without one of them the form reports an error.
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, 'site'), PORT = process.env.PORT || 3000;
 const {host: HOST, redirects: REDIRECTS} = JSON.parse(fs.readFileSync(path.join(__dirname, 'redirects.json'), 'utf8'));
@@ -13,10 +13,20 @@ const move = (res, to) => send(res, 301, '', {Location: to, 'Cache-Control': 'pu
 
 async function deliver(lead) {
   const text = Object.entries(lead).map(([k, v]) => `${k}: ${v}`).join('\n');
-  const {LEAD_WEBHOOK_URL: hook, TELEGRAM_BOT_TOKEN: token, TELEGRAM_CHAT_ID: chat} = process.env;
-  const [url, body] = hook ? [hook, lead] : token && chat ? [`https://api.telegram.org/bot${token}/sendMessage`, {chat_id: chat, text}] : [];
-  if (!url) throw new Error('no lead destination configured');
-  const r = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body), signal: AbortSignal.timeout(8000)});
+  const E = process.env, post = (url, body, headers) => fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json', ...headers}, body: JSON.stringify(body), signal: AbortSignal.timeout(8000)});
+  let r;
+  if (E.CF_ACCOUNT_ID && E.CF_EMAIL_TOKEN && E.LEAD_TO) {
+    // Free on Cloudflare while LEAD_TO is a verified destination address in the account
+    r = await post(`${E.CF_API || 'https://api.cloudflare.com'}/client/v4/accounts/${E.CF_ACCOUNT_ID}/email/sending/send`,
+      {from: `forms@${HOST}`, to: E.LEAD_TO, subject: `New request from ${HOST}`, text}, {Authorization: `Bearer ${E.CF_EMAIL_TOKEN}`});
+    const j = await r.json().catch(() => ({}));
+    const res = j.result || {};
+    if (!r.ok || !j.success || (res.permanent_bounces || []).length || (res.suppressed_recipients || []).length) throw new Error(`Cloudflare email ${r.status} ${JSON.stringify(j.errors || [])}`);
+    return;
+  }
+  if (E.LEAD_WEBHOOK_URL) r = await post(E.LEAD_WEBHOOK_URL, lead);
+  else if (E.TELEGRAM_BOT_TOKEN && E.TELEGRAM_CHAT_ID) r = await post(`https://api.telegram.org/bot${E.TELEGRAM_BOT_TOKEN}/sendMessage`, {chat_id: E.TELEGRAM_CHAT_ID, text});
+  else throw new Error('no lead destination configured');
   if (!r.ok) throw new Error('lead destination answered ' + r.status);
 }
 

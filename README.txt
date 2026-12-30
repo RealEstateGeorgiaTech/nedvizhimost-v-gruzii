@@ -8,6 +8,6 @@ Settings:      config.json
   google_verification, yandex_verification, bing_verification   optional meta tags; DNS also works
 
 Hosting: Railway runs "npm start" (server.js): static files, /healthz, redirects.json (301s from old domains) and /api/lead.
-Lead form: set LEAD_WEBHOOK_URL, or TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID, in Railway. Until then the form tells visitors it failed.
+Lead form: set CF_ACCOUNT_ID, CF_EMAIL_TOKEN and LEAD_TO (Cloudflare email), or LEAD_WEBHOOK_URL, or TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID, in Railway. Until then the form tells visitors it failed.
 
 Events pushed to dataLayer: lead_submit, contact_click, consent_granted. In GTM, fire Yandex Metrica on consent_granted.
