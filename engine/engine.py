@@ -228,6 +228,9 @@ dataLayer.push({{page_type:'{section}',language:'{self.lang}'}});
         if os.path.isdir(static):
             for f in os.listdir(static):
                 shutil.copy(os.path.join(static, f), os.path.join(self.out, 'assets', f))
+        rootfiles = os.path.join(ROOT, 'root')  # copied as they are to the site root (search engine verification files)
+        if os.path.isdir(rootfiles):
+            shutil.copytree(rootfiles, self.out, dirs_exist_ok=True)
         urls = ''.join(f'<url><loc>{self.domain}/{p}</loc><lastmod>{self.date_iso}</lastmod></url>\n' for p in self.pages)
         with open(os.path.join(self.out, 'sitemap.xml'), 'w', encoding='utf-8') as f:
             f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
