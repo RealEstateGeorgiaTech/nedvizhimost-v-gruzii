@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /api/
+
+Sitemap: https://nedvizhimost-v-gruzii.com/sitemap.xml

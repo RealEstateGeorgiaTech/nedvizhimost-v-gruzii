@@ -1,4 +1,4 @@
-/* Shared layout for Brik mini-sites. Theme variables are prepended per site. Logical properties keep RTL working. */
+/* Shared layout for the guide sites. Theme variables are prepended per site. Logical properties keep RTL working. */
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 var(--body-font);overflow-x:clip}
@@ -97,3 +97,18 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 @media(max-width:600px){.hero .wrap,.two{grid-template-columns:1fr}.grid,ol.steps{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,1fr) 6.2em}.row .bar{grid-column:1/-1;grid-row:2}table{font-size:14px}nav.scroll{width:100%}footer .cols{grid-template-columns:1fr}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-weight:600;font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+.skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:12px;top:12px;z-index:10;background:#fff;padding:10px 14px}
+.hp{position:absolute;inset-inline-start:-9999px;height:1px;overflow:hidden}
+.ok.err{background:#fdecea;color:#7a1d12}
+.consent{position:fixed;inset-inline:16px;bottom:16px;z-index:9;max-width:640px;background:#fff;color:var(--ink);border:1px solid var(--line2);border-radius:var(--radius);box-shadow:0 8px 30px rgba(0,0,0,.18);padding:16px 18px}
+.consent[hidden]{display:none}.consent p{font-size:15px;margin:0 0 12px}.consent div{display:flex;gap:10px;flex-wrap:wrap}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:#fff;text-decoration:underline;cursor:pointer}
+.fig{position:relative;min-height:320px;margin-top:18px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-inline-end:6px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:18px}
+.calc .in{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+.calc dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-content:start}.calc dd{margin:0;font-weight:700;text-align:end}
+.calc .big{font-family:var(--head-font);font-size:26px;color:var(--sea)}
+@media(max-width:760px){.calc{grid-template-columns:1fr;padding:18px}}
+.hero .crumbs{grid-column:1/-1;margin:0}

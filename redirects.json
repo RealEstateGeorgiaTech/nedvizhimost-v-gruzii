@@ -1,0 +1,50 @@
+{
+ "host": "nedvizhimost-v-gruzii.com",
+ "redirects": {
+  "kupit-kvartiru-v-batumi.com": {
+   "/": "/batumi/",
+   "/rashody-i-nalogi/": "/nalogi/",
+   "/novostrojka-ili-vtorichka/": "/batumi/novostrojka-ili-vtorichka/",
+   "/kontakty/": "/kontakty/",
+   "/rajony/": "/batumi/rajony/",
+   "/rajony/kobuleti/": "/batumi/rajony/kobuleti/",
+   "/rajony/alleya-geroev/": "/batumi/rajony/alleya-geroev/",
+   "/rajony/staryj-batumi/": "/batumi/rajony/staryj-batumi/",
+   "/rajony/gonio-kvariati/": "/batumi/rajony/gonio-kvariati/",
+   "/rajony/mahindzhauri/": "/batumi/rajony/mahindzhauri/",
+   "/rajony/novyj-bulvar/": "/batumi/rajony/novyj-bulvar/",
+   "/o-nas/": "/o-nas/",
+   "/kak-kupit/": "/kak-kupit/",
+   "/vnzh-za-nedvizhimost/": "/vnzh/",
+   "/oshibki/": "/proverka/",
+   "/ceny/": "/batumi/ceny/",
+   "/privacy/": "/privacy/",
+   "/sdacha-v-arendu/": "/batumi/sdacha-v-arendu/",
+   "/faq/": "/batumi/faq/",
+   "*": "/batumi/"
+  },
+  "kupit-kvartiru-v-tbilisi.com": {
+   "/": "/tbilisi/",
+   "/rashody-i-nalogi/": "/nalogi/",
+   "/staryj-fond-ili-novostrojka/": "/tbilisi/staryj-fond-ili-novostrojka/",
+   "/dlya-zhizni-ili-sdachi/": "/tbilisi/dlya-zhizni-ili-sdachi/",
+   "/kontakty/": "/kontakty/",
+   "/rajony/": "/tbilisi/rajony/",
+   "/rajony/gldani/": "/tbilisi/rajony/gldani/",
+   "/rajony/mtacminda-sololaki/": "/tbilisi/rajony/mtacminda-sololaki/",
+   "/rajony/krcanisi/": "/tbilisi/rajony/krcanisi/",
+   "/rajony/vake/": "/tbilisi/rajony/vake/",
+   "/rajony/didube/": "/tbilisi/rajony/didube/",
+   "/rajony/didi-digomi/": "/tbilisi/rajony/didi-digomi/",
+   "/rajony/isani/": "/tbilisi/rajony/isani/",
+   "/rajony/saburtalo/": "/tbilisi/rajony/saburtalo/",
+   "/o-nas/": "/o-nas/",
+   "/kak-kupit/": "/kak-kupit/",
+   "/vnzh-za-nedvizhimost/": "/vnzh/",
+   "/ceny/": "/tbilisi/ceny/",
+   "/privacy/": "/privacy/",
+   "/faq/": "/tbilisi/faq/",
+   "*": "/tbilisi/"
+  }
+ }
+}
